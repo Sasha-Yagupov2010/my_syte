@@ -1,110 +1,373 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Главная — NewsVisit{% endblock %}
+{% block title %}Контейнерные перевозки — Smart Logistic{% endblock %}
 
 {% block content %}
-<!-- HERO -->
+
+<!-- ============================================================
+     1. HERO — первый экран
+     ============================================================ -->
 <section class="py-5">
     <div class="container">
         <div class="row align-items-center g-5">
+
+            <!-- Левая колонка: текст + CTA -->
             <div class="col-lg-6">
-                <h1 class="display-5 fw-bold mb-3">Грузоперевозки - по всей стране</h1>
+                <span class="badge badge-soft mb-3">С 2019 года</span>
+
+                <h1 class="display-5 fw-bold mb-3">Контейнерные перевозки по всей стране</h1>
+
                 <p class="lead text-muted mb-4">
-                    Мы собираем и структурируем новости из открытых источников,
-                    чтобы вы читали главное, а не искали его по десятку сайтов.
+                    Найдём машину, построим маршрут и доставим контейнер
+                    от склада до склада — без лишних пересадок и переплат.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="#news" class="btn btn-primary px-4">Смотреть новости</a>
-                    <a href="#" class="btn btn-outline-primary px-4">О проекте</a>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a href="#lead" class="btn btn-primary px-4">Оставить заявку</a>
+                    <a href="#prices" class="btn btn-outline-primary px-4">Смотреть расценки</a>
                 </div>
+
+                <p class="small text-muted mb-0">Ответим за 15 минут · Работаем по договору</p>
             </div>
+
+            <!-- Правая колонка: вместо фото — акцентная плашка с иконками -->
             <div class="col-lg-6">
-                <div class="card p-4">
-                    <h5 class="mb-3">Подписка на дайджест</h5>
-                    <form method="post" action="#">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email"
-                                   name="email" placeholder="you@example.com" required>
+                <div class="rounded-4 p-4 p-md-5 text-white h-100 d-flex flex-column justify-content-center"
+                     style="background: linear-gradient(135deg, #1e3a8a, #1e40af);">
+                    <div class="row g-4 text-center">
+                        <div class="col-6">
+                            <div class="fs-1 mb-2 opacity-75"><i class="bi bi-truck"></i></div>
+                            <div class="fw-semibold mb-1">Свой автопарк</div>
+                            <span class="badge rounded-pill bg-white bg-opacity-10 fw-normal small px-3 py-2">
+                                20 машин в штате
+                            </span>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Подписаться</button>
-                    </form>
-                    <p class="help-text mt-3 mb-0">
-                        Одно письмо в день. Без спама.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- СТАТИСТИКА -->
-<section class="py-4">
-    <div class="container">
-        <div class="row g-3 text-center">
-            <div class="col-6 col-md-3">
-                <div class="card py-3">
-                    <div class="h4 fw-bold text-primary mb-0">1 240</div>
-                    <div class="text-muted small">источников</div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="card py-3">
-                    <div class="h4 fw-bold text-primary mb-0">18 500</div>
-                    <div class="text-muted small">новостей в день</div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="card py-3">
-                    <div class="h4 fw-bold text-primary mb-0">24/7</div>
-                    <div class="text-muted small">обновление</div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="card py-3">
-                    <div class="h4 fw-bold text-primary mb-0">100%</div>
-                    <div class="text-muted small">открытые данные</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- НОВОСТИ -->
-<section id="news" class="py-5">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
-            <h2 class="fw-bold mb-0">Последние новости</h2>
-            <a href="#" class="btn btn-sm btn-outline-primary">Все новости</a>
-        </div>
-
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            {% for news in news_list %}
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body d-flex flex-column">
-                        <span class="badge badge-soft mb-2 align-self-start">{{ news.source }}</span>
-                        <h5 class="card-title">{{ news.title }}</h5>
-                        <p class="card-text text-muted small flex-grow-1">
-                            {{ news.summary|truncatechars:140 }}
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center mt-3">
-                            <small class="text-muted">{{ news.published_at|date:"d.m.Y H:i" }}</small>
-                            <a href="{{ news.url }}" class="btn btn-sm btn-outline-primary">Читать</a>
+                        <div class="col-6">
+                            <div class="fs-1 mb-2 opacity-75"><i class="bi bi-box-seam"></i></div>
+                            <div class="fw-semibold mb-1">FCL / LCL</div>
+                            <span class="badge rounded-pill bg-white bg-opacity-10 fw-normal small px-3 py-2">
+                                20 и 40 футов
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-1 mb-2 opacity-75"><i class="bi bi-geo-alt"></i></div>
+                            <div class="fw-semibold mb-1">Вся Россия</div>
+                            <span class="badge rounded-pill bg-white bg-opacity-10 fw-normal small px-3 py-2">
+                                и страны СНГ
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-1 mb-2 opacity-75"><i class="bi bi-shield-check"></i></div>
+                            <div class="fw-semibold mb-1">Страхование</div>
+                            <span class="badge rounded-pill bg-white bg-opacity-10 fw-normal small px-3 py-2">
+                                груза на всех этапах
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-            {% empty %}
-            <div class="col-12">
-                <div class="card p-4 text-center text-muted">
-                    Пока новостей нет — запустите парсер или добавьте данные в админке.
-                </div>
-            </div>
-            {% endfor %}
+
         </div>
     </div>
 </section>
+
+<!-- ============================================================
+     2. ПОЛОСА ДОВЕРИЯ
+     ============================================================ -->
+<section class="py-4 border-top border-bottom bg-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-6 col-md-3 trust-item">
+                <div class="h4 fw-bold text-primary mb-1">7</div>
+                <div class="text-muted small">лет на рынке</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item">
+                <div class="h4 fw-bold text-primary mb-1">10 000</div>
+                <div class="text-muted small">контейнеров в год</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item">
+                <div class="h4 fw-bold text-primary mb-1">20</div>
+                <div class="text-muted small">машин в штате</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item trust-item--last">
+                <div class="h4 fw-bold text-primary mb-1">24/7</div>
+                <div class="text-muted small">на связи</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     3. УСЛУГИ — под реальную задачу: найти машину, маршрут, перевезти
+     ============================================================ -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">Наши услуги</h2>
+            <p class="text-muted mb-0">Берём на себя всю логистику — от заявки до выгрузки</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-truck"></i></div>
+                        <h5 class="card-title">Подбор транспорта</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Найдём машину под ваш груз и сроки — свой парк или проверенные подрядчики.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-signpost-split"></i></div>
+                        <h5 class="card-title">Маршрутизация</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Строим оптимальный маршрут с учётом ограничений, веса и габаритов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-box-seam"></i></div>
+                        <h5 class="card-title">Контейнерные перевозки</h5>
+                        <p class="card-text text-muted small mb-0">
+                            FCL и LCL, 20 и 40 футов — по России и в страны СНГ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-train-front"></i></div>
+                        <h5 class="card-title">Мультимодальные перевозки</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Комбинируем авто, ж/д и море — там, где так быстрее и дешевле.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-file-earmark-text"></i></div>
+                        <h5 class="card-title">Документы и оформление</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Готовим транспортные документы, сопровождаем оформление груза.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-shield-check"></i></div>
+                        <h5 class="card-title">Страхование груза</h5>
+                        <p class="card-text text-muted small mb-0">
+                            Оформляем страхование на всех этапах — от погрузки до выдачи.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     4. КАК МЫ РАБОТАЕМ
+     ============================================================ -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">Как мы работаем</h2>
+            <p class="text-muted mb-0">Пять шагов — от заявки до передачи груза</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold mb-3 step-circle"
+                         style="width: 56px; height: 56px;">1</div>
+                    <h6 class="fw-semibold">Заявка</h6>
+                    <p class="small text-muted mb-0">Принимаем заявку и уточняем детали груза</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold mb-3 step-circle"
+                         style="width: 56px; height: 56px;">2</div>
+                    <h6 class="fw-semibold">Расчёт</h6>
+                    <p class="small text-muted mb-0">Считаем маршрут и стоимость, согласуем</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold mb-3 step-circle"
+                         style="width: 56px; height: 56px;">3</div>
+                    <h6 class="fw-semibold">Договор</h6>
+                    <p class="small text-muted mb-0">Заключаем договор и подаём машину</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold mb-3 step-circle"
+                         style="width: 56px; height: 56px;">4</div>
+                    <h6 class="fw-semibold">Перевозка</h6>
+                    <p class="small text-muted mb-0">Везём груз и держим вас в курсе статуса</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3 mx-auto">
+                <div class="text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold mb-3 step-circle"
+                         style="width: 56px; height: 56px;">5</div>
+                    <h6 class="fw-semibold">Передача груза</h6>
+                    <p class="small text-muted mb-0">Выгружаем и передаём груз получателю</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     5. РАСЦЕНКИ — подача, километраж и т.п.
+     ============================================================ -->
+<section id="prices" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">Расценки</h2>
+            <p class="text-muted mb-0">Прозрачные тарифы без скрытых доплат</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Подача -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-truck-front"></i></div>
+                        <h5 class="card-title">Подача машины</h5>
+                        <p class="text-muted small mb-3">по Москве и области</p>
+                        <div class="h4 fw-bold text-primary mb-3">от 3 000 ₽</div>
+                        <p class="small text-muted mb-0 mt-auto">в зависимости от удалённости склада</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Километраж по Москве -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-geo"></i></div>
+                        <h5 class="card-title">Километраж по Москве</h5>
+                        <p class="text-muted small mb-3">в пределах МКАД</p>
+                        <div class="h4 fw-bold text-primary mb-3">45 ₽/км</div>
+                        <p class="small text-muted mb-0 mt-auto">за 20-футовый контейнер</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Межгород -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-signpost-split"></i></div>
+                        <h5 class="card-title">Межгород</h5>
+                        <p class="text-muted small mb-3">по России и СНГ</p>
+                        <div class="h4 fw-bold text-primary mb-3">от 35 ₽/км</div>
+                        <p class="small text-muted mb-0 mt-auto">зависит от направления и типа контейнера</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Простой -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-3 text-primary fs-2"><i class="bi bi-clock-history"></i></div>
+                        <h5 class="card-title">Простой</h5>
+                        <p class="text-muted small mb-3">ожидание сверх нормы</p>
+                        <div class="h4 fw-bold text-primary mb-3">2 500 ₽/сутки</div>
+                        <p class="small text-muted mb-0 mt-auto">первые сутки ожидания — бесплатно</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="text-center small text-muted mt-4 mb-0">
+            Точную стоимость рассчитываем индивидуально по вашему маршруту и грузу.
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================
+     6. ФИНАЛЬНЫЙ CTA-БАННЕР
+     ============================================================ -->
+<section class="py-5">
+    <div class="container">
+        <div class="rounded-4 p-4 p-md-5 text-white text-center"
+             style="background: linear-gradient(135deg, #1e3a8a, #1e40af);">
+            <h2 class="fw-bold mb-3">Нужен расчёт?</h2>
+            <p class="mb-4 opacity-75">Оставьте заявку — ответим за 15 минут</p>
+            <a href="#lead" class="btn btn-light px-4 fw-semibold">Оставить заявку</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     7. ФОРМА ЗАЯВКИ (якорь #lead)
+     ============================================================ -->
+<section id="lead" class="py-5 bg-white border-top">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold mb-2">Оставьте заявку</h2>
+                    <p class="text-muted mb-0">Перезвоним и всё рассчитаем</p>
+                </div>
+
+                <form method="post" action="#" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="lead-name" class="form-label">Имя</label>
+                        <input type="text" class="form-control" id="lead-name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lead-phone" class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" id="lead-phone" name="phone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lead-comment" class="form-label">Что везём <span class="text-muted">(необязательно)</span></label>
+                        <textarea class="form-control" id="lead-comment" name="comment" rows="3"></textarea>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="lead-agree" required>
+                        <label class="form-check-label small" for="lead-agree">
+                            Согласен на обработку персональных данных
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
 {% endblock %}

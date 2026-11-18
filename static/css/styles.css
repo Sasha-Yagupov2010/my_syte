@@ -112,3 +112,30 @@ footer {
     transform: none; /* на тач не дёргаем */
   }
 }
+
+.step-circle {
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.28);
+}
+
+.trust-item {
+  padding: 0.5rem 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .trust-item {
+    border-right: 1px solid #e2e8f0;
+  }
+  .trust-item--last {
+    border-right: none;
+  }
+}
+
+/* На мобилке 2×2: нижняя граница у верхних двух, чтобы тоже было разделение */
+@media (max-width: 767.98px) {
+  .trust-item:nth-child(1),
+  .trust-item:nth-child(2) {
+    border-bottom: 1px solid #e2e8f0;
+  }
+}
