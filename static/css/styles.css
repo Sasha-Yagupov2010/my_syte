@@ -3,8 +3,8 @@
 
 /* ===== БАЗА ===== */
 :root {
-  --brand: #4f46e5;          /* основной акцент */
-  --brand-soft: #eef2ff;     /* мягкий фон акцента */
+  --brand: #1e40af;          /* основной акцент */
+  --brand-soft: #dbeafe;     /* мягкий фон акцента */
   --page-bg: #f8fafc;        /* светлый фон страницы */
 }
 
@@ -65,8 +65,8 @@ main {
 }
 
 .btn-primary:hover {
-  background-color: #4338ca;
-  border-color: #4338ca;
+  background-color: #1e3a8a;
+  border-color: #1e3a8a;
 }
 
 .btn-outline-primary {
@@ -88,7 +88,7 @@ main {
 
 .form-control:focus {
   border-color: var(--brand);
-  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.15);
 }
 
 /* ===== ФУТЕР ===== */
