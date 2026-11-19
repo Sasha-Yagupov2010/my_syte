@@ -7,18 +7,7 @@ from django.contrib.auth.decorators import login_required
 
 
 def index(request):
-    # временная заглушка вместо реального queryset
-    news_list = [
-        {
-            "source": "Lenta.ru",
-            "title": "Тестовая новость №1",
-            "summary": "Короткое описание новости для проверки вёрстки карточки.",
-            "published_at": "2026-11-16 10:00",
-            "url": "#",
-        },
-        # ...
-    ]
-    return render(request, "index.html", {"news_list": news_list})
+    return render(request, "index.html")
 
 def login_page(request):
     if request.method == 'POST':
@@ -48,34 +37,3 @@ def registr_page(request):
     else:
         form = RegisterForm()
     return render(request, 'registr.html', {'form': form})
-    
-
-
-
-@login_required
-def create_task(request):
-    if request.method == 'POST':
-        form = TaskForm(request.POST)
-        if form.is_valid():
-            task = form.save(commit=False)
-            task.author = request.user  # автоматически ставим текущего пользователя
-            task.save()
-            return redirect('index')  # или куда нужно
-    else:
-        form = TaskForm()
-    
-    return render(request, 'tasks/createTask.html', {'form': form})    
-
-
-def task_detail(request, task_id):
-    """Страница с детальной информацией о задаче"""
-    task = get_object_or_404(Task, id=task_id)
-    return render(request, 'tasks/task_detail.html', {'task': task})
-
-def task_list(request):
-    tasks = Task.objects.all()#.order_by('-created_date')
-    
-    context = {
-        'tasks': tasks, 
-    }
-    return render(request, 'tasks/taskList.html', context)
