@@ -64,3 +64,39 @@ class LoginForm(AuthenticationForm):
             'placeholder': 'Пароль'
         })
 
+
+class RequestForm(forms.ModelForm):
+    class Meta:
+        model = Requests
+        fields = ['author_name', 'phone', 'text']
+        widgets = {
+            'author_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'lead-name',
+                'placeholder': 'Ваше имя',
+                'required': True,
+            }),
+            'phone': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'lead-phone',
+                'placeholder': '+7 (___) ___-__-__',
+                'required': True,
+            }),
+            'text': forms.Textarea(attrs={
+                'class': 'form-control',
+                'id': 'lead-comment',
+                'rows': 3,
+                'placeholder': 'Что везём (необязательно)',
+            }),
+        }
+        labels = {
+            'author_name': 'Имя',
+            'phone': 'Телефон',
+            'text': 'Что везём',
+        }
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone')
+        if not phone:
+            raise forms.ValidationError('Укажите телефон для связи')
+        return phone

@@ -4,7 +4,7 @@ from phonenumber_field.modelfields import PhoneNumberField
 
 class Requests(models.Model):
     author_name = models.TextField(verbose_name='Автор')
-    text = models.TextField(verbose_name='Описание')
+    text = models.TextField(verbose_name='Описание',blank=True, default='')
     phone = PhoneNumberField(blank=True, null=True)
     date = models.DateTimeField(auto_now_add=True)
     

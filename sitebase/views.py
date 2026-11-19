@@ -7,7 +7,21 @@ from django.contrib.auth.decorators import login_required
 
 
 def index(request):
-    return render(request, "index.html")
+    if request.method == 'POST':
+        form = RequestForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Заявка отправлена — перезвоним в течение 15 минут.')
+            return redirect('index')  # PRG-паттерн: не даём F5 отправить дважды
+        messages.error(request, 'Проверьте поля формы и попробуйте ещё раз.')
+    else:
+        form = RequestForm()
+
+    return render(request, 'index.html', {'form': form})
+
+
+def panel(request):
+    return render(request, 'worker_page.html')
 
 def login_page(request):
     if request.method == 'POST':
