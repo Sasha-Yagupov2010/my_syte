@@ -1,10 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% load static %}
 
-</body>
-</html>
+{% block title %}Панель сотрудника — Smart Logistic{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container-fluid px-4">
+        <div class="row g-4">
+
+            <!-- ================= ЛЕВАЯ ПОЛОВИНА ================= -->
+            <div class="col-lg-4">
+                <!-- Статистика -->
+                <div class="card p-3 mb-4">
+                    <h5 class="fw-bold mb-3">Заявки:</h5>
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="h4 fw-bold text-primary mb-0">{{ stats.new }}</div>
+                            <div class="small text-muted">новые</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 fw-bold text-warning mb-0">{{ stats.in_progress }}</div>
+                            <div class="small text-muted">в работе</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 fw-bold text-success mb-0">{{ stats.done }}</div>
+                            <div class="small text-muted">выполнено</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="card p-3">
+                    <h6 class="fw-bold mb-3">Действия</h6>
+                    <div class="d-grid gap-2">
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ПРАВАЯ ПОЛОВИНА ================= -->
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0">Заявки</h5>
+                        <span class="badge badge-soft">{{ requests|length }}</span>
+                    </div>
+
+                    <!-- Прокручиваемый список -->
+                    <div class="list-group list-group-flush request-scroll">
+                        {% for req in requests %}
+                        <a href="{% url 'request_detail' req.id %}"
+                           class="list-group-item list-group-item-action py-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="fw-semibold">{{ req.author_name }}</div>
+                                    <div class="small text-muted">{{ req.phone }}</div>
+                                    <div class="small text-truncate" style="max-width: 420px;">
+                                        {{ req.text|default:"—" }}
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge status-{{ req.status }}">{{ req.get_status_display }}</span>
+                                    <div class="small text-muted mt-1">{{ req.date|date:"d.m H:i" }}</div>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="p-4 text-center text-muted">Заявок пока нет</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

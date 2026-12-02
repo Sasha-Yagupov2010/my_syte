@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', index, name='index'),
     path('work/panel', panel, name='panel'),
+    path('work/panel/detail/<int:pk>/', request_detail, name='request_detail'),
 ]

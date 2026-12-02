@@ -100,3 +100,9 @@ class RequestForm(forms.ModelForm):
         if not phone:
             raise forms.ValidationError('Укажите телефон для связи')
         return phone
+
+'''
+class workpageForm(forms.ModelForm):
+    class Meta:
+        model = Requests
+'''

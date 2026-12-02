@@ -4,6 +4,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from .forms import *
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from .models import Requests
 
 
 def index(request):
@@ -21,7 +22,15 @@ def index(request):
 
 
 def panel(request):
-    return render(request, 'worker_page.html')
+    context = {
+        'requests': Requests.objects.all()
+    }
+
+    return render(request, 'worker_page.html',context)
+
+def request_detail(request,pk):
+    item = get_object_or_404(Requests, pk=pk)
+    return render(request, 'request_detail.html', {'item': item})
 
 def login_page(request):
     if request.method == 'POST':
